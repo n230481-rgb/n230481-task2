@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillBridge | Free Skill Learning</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    
+    <a class="logo" href="#home"> <img src="c:\Users\sival\Downloads\WhatsApp Image 2026-12-14 at 4.48.21 PM.jpeg" alt="SkillBridge Logo">SkillBridge<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a><a href="#courses">Free Courses</a>
+      <a href="#dashboard">My Dashboard</a><a href="#leaderboard">Leaderboard</a>
+      <a href="#profile">Profile</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">100% FREE LEARNING PLATFORM</p>
+        <h1>Learn Skills.<br><span>Build Your Future.</span></h1>
+        <p>Learn at your own pace, take short tests, and track your progress — without paying course fees.</p>
+        <a class="button" href="#courses">Explore free courses</a>
+      </div>
+    </section>
+
+    <section class="intro section" id="about">
+      <p class="eyebrow">ABOUT US</p>
+      <h2>Learning should be for everyone.</h2>
+      <p>SkillBridge is a learning platform concept that helps students and beginners explore useful skills for free. Learn lessons, practise with quizzes, and follow your progress in one place
+        .Explore useful courses , improve your knowledge , practice new skills ,and build a better future with skillBridge.</p>
+      
+    </section>
+
+    <section class="section soft-section" id="courses">
+      <p class="eyebrow">START LEARNING</p>
+      <h2>Explore free courses</h2>
+      <p class="section-lead">Choose a course. Every sample lesson and test on this demo is free.</p>
+      <div class="course-grid" id="courseList"></div>
+    </section>
+
+    <section class="section" id="learning">
+      <p class="eyebrow">YOUR CLASSROOM</p>
+      <h2 id="courseTitle">Choose a course to begin</h2>
+      <div class="learning-layout">
+        <div class="panel" id="lessonArea">
+          <p>Select a course above. Its lessons will appear here.</p>
+        </div>
+        <div class="panel" id="quizArea">
+          <h3>Practice test</h3>
+          <p>Complete a lesson to unlock its short test.</p>
+        </div>
+      </div>
+      <div class="button-row">
+        <button class="button button-light" id="revisionButton">Take a revision test</button>
+        <button class="button button-light" id="notesButton">Download sample study notes</button>
+      </div>
+      <p class="small-note" id="revisionMessage" aria-live="polite"></p>
+    </section>
+
+    <section class="section soft-section" id="dashboard">
+      <p class="eyebrow">KEEP GOING</p>
+      <h2>My learning dashboard</h2>
+      <div class="dashboard-grid">
+        <article class="stat-card"><span class="stat-icon">STREAK</span><strong id="streakCount">0 days</strong><span>Learning streak</span></article>
+        <article class="stat-card"><span class="stat-icon">TARGET</span><strong id="goalCount">0 / 1</strong><span>Today's lesson goal</span></article>
+        <article class="stat-card"><span class="stat-icon">POINTS</span><strong id="pointsCount">0</strong><span>Points earned</span></article>
+        <article class="stat-card"><span class="stat-icon">COMPLETED</span><strong id="completedCount">0</strong><span>Lessons completed</span></article>
+      </div>
+      <div class="panel progress-panel">
+        <div class="progress-heading"><div><h3>Overall progress</h3><p>Lessons passed across all courses</p></div><strong id="totalProgress">0%</strong></div>
+        <div class="progress-track"><div id="overallBar"></div></div>
+        <div id="progressList" class="progress-list"></div>
+      </div>
+      <div class="panel goal-panel">
+        <div><h3>Set your daily goal</h3><p>Choose how many lessons you want to complete today.</p></div>
+        <div class="goal-controls">
+          <select id="dailyGoal"><option value="1">1 lesson</option><option value="2">2 lessons</option><option value="3">3 lessons</option></select>
+          <button class="button" id="saveGoal">Save goal</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="leaderboard">
+      <p class="eyebrow">CELEBRATE PROGRESS</p>
+      <h2>Demo leaderboard</h2>
+      <p class="section-lead">This sample board uses demo learners and your points saved in this browser.</p>
+      <div class="panel table-wrap">
+        <table><thead><tr><th>Rank</th><th>Learner</th><th>Points</th></tr></thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section soft-section" id="profile">
+      <p class="eyebrow">YOUR SPACE</p>
+      <h2>Student profile</h2>
+      <form class="panel profile-form" id="profileForm">
+        <label>Your name<input id="studentName" type="text" placeholder="Enter your name" required></label>
+        <label>Your learning interest<input id="studentInterest" type="text" placeholder="Example: Web Development"></label>
+        <button class="button" type="submit">Save profile</button>
+        <p id="profileMessage" class="small-note" aria-live="polite"></p>
+      </form>
+      <div class="panel certificate-panel">
+        <h3>Free course certificate</h3>
+        <p>Pass every lesson test in a course to unlock its demo certificate.</p>
+        <select id="certificateCourses" onchange="selectCertificateCourse()"></select>
+        <button class="button" id="certificateButton">View / print certificate</button>
+        <p class="small-note">This is a demo certificate, not an accredited qualification.</p>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <p class="eyebrow">SAY HELLO</p><h2>Contact SkillBridge</h2>
+      <form id="contactForm" class="contact-form">
+        <input id="contactName" type="text" placeholder="Your name" required>
+        <input id="contactEmail" type="email" placeholder="Your email" required>
+        <textarea id="contactMessage" placeholder="Your message" required></textarea>
+        <button class="button" type="submit">Send message</button>
+      </form>
+      <p id="contactStatus" class="small-note" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer><strong>SkillBridge.</strong> Learn for free. Grow every day. <span>© 2026 SkillBridge Demo</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
